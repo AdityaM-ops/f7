@@ -1,0 +1,100 @@
+mongosh
+
+
+use company
+
+db.employees.insertMany([
+  {
+    employee_id: 101,
+    name: "Rahul Sharma",
+    department: "Engineering",
+    salary: 95000,
+    hire_date: new Date("2023-01-15"),
+    performance_score: 4.5,
+    status: "Active"
+  },
+  {
+    employee_id: 102,
+    name: "Sohan Verma",
+    department: "HR",
+    salary: 68000,
+    hire_date: new Date("2024-03-22"),
+    performance_score: 4.1,
+    status: "Active"
+  },
+  {
+    employee_id: 103,
+    name: "Amit Singh",
+    department: "Engineering",
+    salary: 120000,
+    hire_date: new Date("2022-06-01"),
+    performance_score: 4.8,
+    status: "Active"
+  },
+  {
+    employee_id: 104,
+    name: "Neha Patel",
+    department: "Sales",
+    salary: 85000,
+    hire_date: new Date("2023-11-10"),
+    performance_score: 4.2,
+    status: "Active"
+  },
+  {
+    employee_id: 105,
+    name: "Rohan Reddy",
+    department: "Sales",
+    salary: 85000,
+    hire_date: new Date("2024-08-01"),
+    status: "On Leave"
+  }
+]);
+
+db.employees.find()
+
+Salary > 90000 and ≤ 120000
+
+db.employees.find({
+  salary: { $gt: 90000, $lte: 120000 }
+});
+
+Department HR or Sales
+
+db.employees.find({
+  department: { $in: ["HR", "Sales"] }
+});
+
+
+Status not "On Leave"
+
+db.employees.find({
+  status: { $ne: "On Leave" }
+});
+
+
+Engineering + performance ≥ 4.5
+
+db.employees.find({
+  department: "Engineering",
+  performance_score: { $gte: 4.5 }
+});
+
+
+HR OR salary > 100000
+
+db.employees.find({
+  $or: [
+    { department: "HR" },
+    { salary: { $gt: 100000 } }
+  ]
+});
+
+copmbined query
+
+db.employees.find({
+  status: "Active",
+  department: { $in: ["Engineering", "Sales"] },
+  hire_date: { $lt: new Date("2024-01-01") }
+});
+
+
